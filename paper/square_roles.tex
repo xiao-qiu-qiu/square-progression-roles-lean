@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=22mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\lname}[1]{{\small\texttt{#1}}}
+\DeclareMathOperator{\Res}{Res}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The exponent \(7/8\) for three progressions of squares\\through a common term}
+\author{Research manuscript \quad Lean 4.36.0 formalization}
+\date{21 December 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\jot}{2pt}
+\maketitle
+\begin{abstract}
+Let \(N=x^2\) be the first term of one arithmetic progression of three
+positive squares, the middle term of a second and the last term of a third.
+Assume that each progression is increasing and primitive.
+Suppose the gcd of each pair of common differences is \(24\).
+Their maximum \(T\) always satisfies \(T>N^{7/8}\).
+For arbitrarily large \(N\) we construct seven distinct squares with
+\(T\le 10\sqrt{5}\,N^{7/8}\). Thus the exponent is sharp.
+The lower bound uses only two local restrictions at \(5\) on the pairs
+of differences. The construction combines three representations of a
+Pell polynomial with six integral B\'ezout identities that preserve
+the required gcds on a subsequence.
+\end{abstract}
+
+\section{The marked square}
+Fix positive integers \(x,y,z,r,s,a,b,D,M,F\) satisfying
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+ (x^2,y^2,z^2)&=(N,N+D,N+2D),\\
+ (r^2,x^2,s^2)&=(N-M,N,N+M),\\
+ (a^2,b^2,x^2)&=(N-2F,N-F,N),
+\end{aligned}
+\qquad N=x^2,\quad T=\max\{D,M,F\}.
+\end{equation}
+A row is \emph{primitive} if its three entries are pairwise coprime.
+We call the configuration a \emph{seven-point configuration} if the
+union of the rows has size seven. We impose the three equalities
+\begin{equation}\label{eq:gcd}
+ \gcd(D,M)=\gcd(D,F)=\gcd(M,F)=24.
+\end{equation}
+Every primitive row has common difference divisible by \(24\).
+Indeed, the square residues modulo \(4\) force all roots in a row to
+have the same parity. Primitivity makes them odd, so their squares are
+\(1\) modulo \(8\). A nonconstant progression of length three modulo
+\(3\) would contain a nonsquare. Thus \eqref{eq:gcd} means that
+\(D/24,M/24,F/24\) are pairwise coprime.
+
+\begin{theorem}\label{thm:main}
+Every choice of primitive rows in \eqref{eq:rows} satisfying
+\eqref{eq:gcd} has \(x^7<T^4\).
+For every integer \(H\ge0\) there are such rows with \(x>H\),
+seven distinct squares and
+\[
+ \min\{D,M,F\}>24,\qquad T^4\le 250000\,x^7 .
+\]
+\end{theorem}
+
+Consequently \(7/8\) is the least real \(\theta\) for which some fixed
+\(C>0\) allows \(T\le C N^\theta\) at arbitrarily large marked squares
+in seven-point configurations under these hypotheses. Indeed, smaller
+exponents would give \(N^{7/8-\theta}<C\), and at \(7/8\) the theorem
+gives \(C=250000^{1/4}=10\sqrt{5}\).
+
+Khan and Kwong discuss the classical parametrization of a single row
+and transformations generating further rows \cite[Thm.~2 and Lemma~6]{KK}.
+Hulse, Kuan, Lowry-Duda and Walker count primitive progressions in
+specified regions \cite{HKLW}. In his study of powerful numbers,
+Chan gives a family of three squares with common difference of order
+\(N^{3/4}\) for first term \(N\) \cite[eq.~(1)]{Chan}.
+The simultaneous problem has a spacing obstruction. A small value of
+\(T\) would force three distinct integers, each a square or twice a
+square, into an interval containing at most two such values. For the construction,
+we arrange for each difference to factor into one linear and three
+quadratic factors on the same Pell equation.
+
+\section{Two restrictions at five}
+\begin{theorem}\label{thm:local}
+For positive integers satisfying \eqref{eq:rows}, we have \(x^7<T^4\)
+whenever
+\begin{equation}\label{eq:local}
+ \gcd(x,D)=\gcd(x,M)=\gcd(x,F)=1,\qquad
+ 5\nmid\gcd(D,M),\quad 5\nmid\gcd(M,F).
+\end{equation}
+\end{theorem}
+
+We shall associate to each row an integer close to \(2x\).
+The following observation limits the number of distinct values.
+\begin{lemma}\label{lem:height}
+Let \(h,H,u\) be positive integers with \(hH=u^2\) and
+\(\gcd(x,u)=1\). If \(H=2(x+h)\) or \(H+h=2x\), then \(H=kv^2\)
+for some integer \(v\) and \(k\in\{1,2\}\).
+An interval \([L,L+w]\) with \(L>0\), \(w\ge0\) and \(w^2<4L\)
+contains at most two distinct integers of these forms.
+\end{lemma}
+\begin{proof}
+Put \(k=\gcd(h,H)\). Then \(k^2\mid u^2\), so \(k\mid u\).
+Also \(k\mid 2x\), hence \(k\mid2\). The coprime factors \(h/k,H/k\)
+have square product, which proves the first assertion.
+For each fixed \(k\), if \(kv^2\ge L\) with \(v\ge0\), the next value
+is larger by \(k(2v+1)\). The square of this increment exceeds
+\(4k^2v^2\ge4L\). Thus each \(k\) contributes at most one value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+For the rows beginning and ending at \(x^2\), respectively, put
+\[
+ E=z-y,\quad C=2y-z,\qquad G=b-a,\quad C'=2b-a.
+\]
+Both \(E,G\) are positive. Also \(C>0\) since \(z^2<2y^2\), and
+\(C'>0\) since \(b>a\). Expanding \eqref{eq:rows} gives
+\(C^2=x^2+2E^2\) and \((C')^2=x^2+2G^2\).
+Thus \(C,C'\) exceed \(x\) and have its parity. Write
+\(C=x+2c,\ C'=x+2f\) with \(c,f\) positive integers. Then
+\begin{equation}\label{eq:outer}
+\begin{aligned}
+ E^2&=2c(x+c),& y&=C+E,& D&=E(2C+3E),\\
+ G^2&=2f(x+f),& b&=C'-G,& F&=G(2a+G).
+\end{aligned}
+\end{equation}
+Since \(2C+3E>2x\) and \(E^2>2cx\), we have \(D^2>8cx^3\).
+For the other sign, \(x^2=a^2+2F\) yields
+\[
+ 2(2a+G)^2-x^2=a(7a+4G)>0,\qquad
+ F^2=2f(x+f)(2a+G)^2>fx^3.
+\]
+This uses the actual positive first root \(a\) and holds over its full range.
+
+For the middle row let \(A_0=(s+r)/2,\ B_0=(s-r)/2\), both integers since
+\(r^2+s^2=2x^2\). Then \(0<B_0<A_0\), \(A_0^2+B_0^2=x^2\) and \(M=2A_0 B_0\).
+Put \(d=x-A_0>0\). Since \(2A_0^2>x^2\) and \(2A_0>x\),
+\[
+ B_0^2=d(x+A_0),\qquad M^2=4A_0^2d(x+A_0)>3dx^3.
+\]
+Since \(E\mid D,\ B_0\mid M,\ G\mid F\), \eqref{eq:local} lets us apply
+Lemma~\ref{lem:height} to the three pairs \((h,H)\)
+\[
+ (c,2(x+c)),\qquad (d,x+A_0),\qquad (f,2(x+f)).
+\]
+Suppose \(T^4\le x^7\). Squaring the three lower estimates and
+cancelling \(x^6\) gives \(m^2<x,\ 9d^2<x\), where \(m=\max(c,f)\).
+The three heights \(H\) lie in \([L,L+w]\) with
+\(L=x+A_0=2x-d\) and \(w=2m+d\). As \(4md\le m^2+4d^2\),
+\[
+ w^2\le5(m^2+d^2)<\frac{50}{9}x<6x<4L .
+\]
+The middle height is strictly smaller than the other two. By the lemma
+those two must coincide, so \(c=f\), and then \(E=G\) by \eqref{eq:outer}.
+
+A nonconstant three-term progression of squares modulo \(5\) must
+use all three residues \(0,1,4\). Their sum is zero modulo \(5\) and
+is three times the middle term, so that term is zero.
+If \(5\mid x\), the first row forces \(5\mid D\), contradicting
+\(\gcd(x,D)=1\). Thus the middle row forces \(5\mid M\).
+It follows from \eqref{eq:local} that \(5\nmid D\) and \(5\nmid F\), so
+\(5\mid y\) and \(5\mid b\). But \(y-b=2E\) now implies \(5\mid E\),
+contrary to \(E\mid D\) and \(5\nmid D\).
+\end{proof}
+
+In each primitive row, a prime dividing \(x\) and the difference
+would divide all three entries. Since \(5\nmid24\), Theorem~\ref{thm:local}
+therefore proves the lower bound in Theorem~\ref{thm:main}.
+
+\section{Three representations on a Pell equation}
+Take integers \(p>q\ge2\) satisfying \(p^2-2q^2=1\). Put
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ V&=17p+3q,& J&=pV,& x&=(2p^2-1)(V^2-200),\\
+ m_\pm&=20p\pm V,& n_\pm&=J\pm10,&
+ S&=2J-21,\qquad R=3p+8q .
+\end{aligned}
+\end{equation}
+In \(2n_\pm^2-m_\pm^2\) the cross terms cancel for both choices of sign.
+The remaining terms give \(x\). A second cancellation gives the identity
+\begin{equation}\label{eq:match}
+ 2x-S^2-R^2=41(p^2-2q^2-1).
+\end{equation}
+The Pell equation makes \(p\) odd, so both \(S\) and \(R\) are odd.
+With \(A=(S-R)/2,\ B=(S+R)/2\), we obtain the three representations
+\begin{equation}\label{eq:norms}
+ x=2n_{+}^2-m_{+}^2=A^2+B^2=2n_{-}^2-m_{-}^2 .
+\end{equation}
+The difference \(B-A=R\) is linear in \(p,q\), as are \(m_{+}\) and
+\(m_{-}\). These three small factors control the sizes of the differences.
+
+To recover the roots, write
+\(C_\pm=m_\pm^2+2n_\pm^2,\ E_\pm=2m_\pm n_\pm\),
+\(U=2AB,\ Z=B^2-A^2\). Then
+\(x^2=C_\pm^2-2E_\pm^2=U^2+Z^2\). Take
+\begin{equation}\label{eq:roots}
+\begin{aligned}
+ (x,y,z)&=(x,|C_{+}+E_{+}|,|C_{+}+2E_{+}|),\\
+ (r,x,s)&=(|U-Z|,x,|U+Z|),\\
+ (a,b,x)&=(|C_{-}-2E_{-}|,|C_{-}-E_{-}|,x).
+\end{aligned}
+\end{equation}
+Squaring in this order gives the successive differences
+\(D=E_{+}(2C_{+}+3E_{+})\), \(M=2UZ\) and
+\(F=E_{-}(2C_{-}-3E_{-})\).
+Factoring them gives the following table. Each row represents
+the product \(4ijkt\).
+\begin{equation}\label{eq:factors}
+\begin{array}{c|cccc}
+ &i&j&k&t\\ \hline
+ D&m_{+}&n_{+}&m_{+}+n_{+}&m_{+}+2n_{+}\\
+ M&R&A&B&S\\
+ F&m_{-}&n_{-}&n_{-}-m_{-}&2n_{-}-m_{-}
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:size}
+For \(q\ge1000\), the roots in \eqref{eq:roots} are positive and
+the rows satisfy \eqref{eq:rows}. Moreover
+\[
+ 720p^4\le x,\quad 24<\min\{D,M,F\},\quad
+ T\le 2220000p^7,\quad 2T<x^2,\quad T^4\le250000x^7 .
+\]
+\end{lemma}
+\begin{proof}
+Squaring and using \(p^2=2q^2+1\) gives \(2p\le3q\) and \(7q\le5p\).
+Consequently
+\[
+ 19p\le V\le\frac{134}{7}p,\qquad
+ 19p^2\le J\le\frac{134}{7}p^2,\qquad
+ \frac{6}{7}p\le m_\pm\le\frac{196}{5}p .
+\]
+In particular, \(x=2n_{+}^2-m_{+}^2\ge722p^4-1600p^2\ge720p^4\).
+Since \(3p\le R\le61p/7\) and \(\max\{|A-J|,|B-J|\}\le(21+R)/2\),
+each row of \eqref{eq:factors} satisfies
+\[
+ \frac{6}{7}p\le i\le\frac{196}{5}p,\qquad
+ \max\{|j-J|,|k-J|,|t-2J|\}\le40p .
+\]
+For example, in the first row the largest deviation is \(m_{+}+20\),
+which is at most \(40p\). As \(p\ge1000\), all four factors are at
+least \(2\), while \(5j,5k\le96p^2\) and \(5t\le192p^2\).
+Thus every gap is at least \(64\), and
+\[
+ T\le\frac{4\cdot196\cdot96^2\cdot192}{5^4}\,p^7
+   <2220000p^7.
+\]
+Now \(2\cdot2220000<720^2p\) and \(2220000^4<250000\cdot720^7\).
+These inequalities give \(2T<x^2\) and \(T^4\le250000x^7\).
+In particular \(x^2-M\) and \(x^2-2F\) are positive, so all seven
+roots in \eqref{eq:roots} are positive.
+\end{proof}
+
+\section{Six integral certificates}\label{sec:cert}
+A B\'ezout identity over a rational polynomial ring bounds the common
+divisors of two polynomial values after clearing denominators.
+For periodicity of these gcds in one variable, see Frenkel and
+Pelik\'an \cite[Prop.~2]{FP} for a monic pair and Bodin, D\`ebes
+and Najib \cite[Prop.~3.2]{BDN} for the B\'ezout argument.
+Here we first eliminate one of the two Pell coordinates, keeping track
+of divisibility in the original values.
+
+Use the four integer polynomials
+\begin{equation}\label{eq:four}
+ \begin{aligned}
+ G_0&=x,& G_1&=4m_{+}n_{+}(m_{+}+n_{+})(m_{+}+2n_{+}),\\
+ G_2&=4RS(S-R)(S+R),&
+ G_3&=4m_{-}n_{-}(n_{-}-m_{-})(2n_{-}-m_{-}).
+ \end{aligned}
+\end{equation}
+At the Pell solutions these are \(x,D,4M,F\), respectively, since
+\(2A=S-R,\ 2B=S+R\).
+For a polynomial \(G(p,q)\), form \(G(p,q)G(p,-q)\).
+This product is even in \(q\). Replace \(q^2\) by \((p^2-1)/2\) in
+it and denote the resulting polynomial by \(\mathcal N(G)\). Put
+\[
+ P_0=4\mathcal N(G_0),\qquad P_i=\mathcal N(G_i)\quad(1\le i\le3).
+\]
+All four \(P_i\) lie in \(\ZZ[p]\). Indeed,
+\begin{equation}\label{eq:pzero}
+ P_0=(2p^2-1)^2\big((587p^2-409)^2-20808p^2(p^2-1)\big).
+\end{equation}
+Each other \(G_i\) is four times a product of four forms \(u+vq\)
+with \(u,v\in\ZZ[p]\). Therefore \(P_i\) is the product of the four
+expressions
+\begin{equation}\label{eq:twicenorm}
+ 2\mathcal N(u+vq)=2u^2-(p^2-1)v^2.
+\end{equation}
+For every integral Pell solution we have \(G_i(p,q)\mid P_i(p)\).
+The complementary factor is \(G_i(p,-q)\), multiplied by \(4\) for \(i=0\).
+
+The degrees of \(P_0,P_1,P_2,P_3\) are \(8,14,14,14\).
+Their leading coefficients modulo \(47\) are \(6,43,10,35\).
+The next table gives a small check of coprimality. The last line
+records decimal digit counts for the integers defined below.
+\begin{equation}\label{eq:table}
+\begin{array}{c|rrrrrr}
+ (i,j)&(0,1)&(0,2)&(0,3)&(1,2)&(1,3)&(2,3)\\ \hline
+ \Res(P_i,P_j)\bmod 47 &33&21&19&46&4&42\\
+ 1+\lfloor\log_{10} C_{ij}\rfloor &70&42&43&180&156&128
+\end{array}
+\end{equation}
+The nonzero resultants show that the four polynomials are pairwise
+coprime over \(\QQ\). For \(i<j\), the extended Euclidean algorithm in \(\QQ[p]\) gives \(uP_i+vP_j=1\), with
+\(\deg u<\deg P_j\) and \(\deg v<\deg P_i\).
+Let \(C_{ij}\) be the positive least common multiple of the denominators
+of all coefficients of \(u,v\) in lowest terms. Multiplication gives
+\begin{equation}\label{eq:bezout}
+ U_{ij}P_i+V_{ij}P_j=C_{ij},\qquad U_{ij},V_{ij}\in\ZZ[p].
+\end{equation}
+Set \(W=\prod_{i<j} C_{ij}\).
+Every common divisor of any two of \(x,D,M,F\) divides the corresponding
+polynomials \(G_i(p,q),G_j(p,q)\) at the Pell solution. It therefore divides
+\(P_i(p),P_j(p)\), hence \(C_{ij}\) by \eqref{eq:bezout} and thus \(W\).
+In the middle position we used \(M\mid4M\). This argument bounds
+the full gcd, including the powers of \(2\) and \(3\).
+
+\section{Returning to the seed}
+At \(p=3,\ q=2\) we have \(V=57,\ J=171\),
+\((m_{+},n_{+})=(117,181)\), \((A,B)=(148,173)\) and
+\((m_{-},n_{-})=(3,161)\). In particular \(x=51833\).
+The table gives the roots in each row and the common difference
+of the three squares.
+\begin{equation}\label{eq:seed}
+\begin{array}{c|rrr|r}
+ &\multicolumn{3}{c|}{\text{Roots}}&\text{Difference}\\ \hline
+ (x,y,z)&51833&121565&163919&12091389336\\
+ (r,x,s)&43183&51833&59233&821888400\\
+ (a,b,x)&49919&50885&51833&97376664
+\end{array}
+\end{equation}
+Reading the pairs of \((x,D,M,F)\) in the order of \eqref{eq:table},
+the Euclidean algorithm gives the six gcds
+\((1,1,1,24,24,24)\). At this seed \(q=2\) and
+\(\lfloor T^4/x^7\rfloor=21264755\). We keep its six gcds and apply
+Lemma~\ref{lem:size} at returns to its residue class with \(q\ge1000\).
+
+\begin{proof}[Proof of the existence assertion in Theorem~\ref{thm:main}]
+Start at \((p_0,q_0)=(3,2)\) and iterate
+\begin{equation}\label{eq:pell}
+ \binom{p_{n+1}}{q_{n+1}}=
+ \begin{pmatrix}3&4\\2&3\end{pmatrix}
+ \binom{p_n}{q_n}.
+\end{equation}
+The recurrence preserves \(p_n^2-2q_n^2=1\) and gives
+\(p_n>q_n\ge n+2\) by induction. The matrix has determinant \(1\),
+so modulo \(4W\) it permutes a set of \((4W)^2\) pairs.
+There is a \(k\) with \(1\le k\le(4W)^2\) such that for every
+integer \(h\ge0\),
+\[
+ (p_{hk},q_{hk})\equiv(3,2)\pmod{4W}.
+\]
+At these indices the four polynomials \eqref{eq:four} retain their
+seed values modulo \(4W\). In the third coordinate the congruence
+\(4M\equiv4\cdot821888400\pmod{4W}\) gives
+\(M\equiv821888400\pmod W\) by integer division. Hence
+\((x,D,M,F)\) agrees with the seed modulo \(W\).
+
+For any pair of coordinates, its gcd divides \(W\) by
+Section~\ref{sec:cert}. The seed gcd also divides \(W\) by the same
+argument. Congruence modulo \(W\) makes each gcd divide both entries
+of the other pair, so the two gcds are equal. Thus all six gcds
+retain their seed values.
+
+Take \(h\) large enough that \(q_{hk}\ge1000\) and \(q_{hk}>H\).
+Lemma~\ref{lem:size} gives \(x>H\), positivity and the required upper
+bound. Each difference is a multiple of \(24\) and is coprime to \(x\).
+For a difference \(g\), every entry of the row is congruent to
+\(x^2\) modulo \(g\) and hence coprime to \(g\). The three entries
+are odd. A prime dividing two of them would therefore be odd and
+divide \(g\) or \(2g\), a contradiction.
+
+Finally the six offsets from \(N\) are \(D,2D,-M,M,-2F,-F\).
+A repetition would force \(M\in\{D,2D,F,2F\}\), hence \(D\mid M\)
+or \(F\mid M\). This contradicts \eqref{eq:gcd} since both \(D\)
+and \(F\) exceed \(24\). The seven squares are distinct.
+\end{proof}
+
+\section{Reproducing the certificates}
+The following Python code uses SymPy for exact polynomial arithmetic.
+It reconstructs the four polynomials from \eqref{eq:pzero} and
+\eqref{eq:twicenorm}, verifies the six identities \eqref{eq:bezout}
+by multiplication, and prints the two lines of \eqref{eq:table}
+one pair at a time. The final checks concern the product \(W\).
+\begingroup
+\small
+\begin{verbatim}
+from itertools import combinations
+from math import prod
+from sympy import Poly, QQ, ZZ, ilcm, symbols
+
+p, q = symbols("p q")
+V = 17*p + 3*q
+mp, np = 20*p + V, p*V + 10
+mm, nm = 20*p - V, p*V - 10
+S, R = 2*p*V - 21, 3*p + 8*q
+
+def twice_norm(h):
+    u = h.subs(q, 0)
+    v = h.diff(q)
+    return 2*u**2 - (p**2 - 1)*v**2
+
+P = [(2*p**2-1)**2*((587*p**2-409)**2-20808*p**2*(p**2-1))]
+for row in [(mp, np, mp+np, mp+2*np), (R, S, S-R, S+R),
+            (mm, nm, nm-mm, 2*nm-mm)]:
+    P.append(prod(twice_norm(h) for h in row))
+P = [Poly(h, p, domain=QQ) for h in P]
+assert [h.degree() for h in P] == [8, 14, 14, 14]
+assert [h.LC() % 47 for h in P] == [6, 43, 10, 35]
+
+W = 1
+for i, j in combinations(range(4), 2):
+    u, v, g = P[i].gcdex(P[j])
+    assert g.is_one
+    C = ilcm(*(c.q for h in (u, v) for c in h.all_coeffs()))
+    A, B = [(C*h).set_domain(ZZ) for h in (u, v)]
+    assert (A*P[i] + B*P[j]).as_expr() == C
+    print(i, j, int(P[i].resultant(P[j])) % 47, len(str(C)))
+    W *= C
+assert len(str(W)) == 617 and W % 1000003 == 249874
+\end{verbatim}
+\endgroup
+
+\paragraph{Lean statements.}
+In Lean 4.36.0 all three results lie in the namespace \lname{SquareRoles}.
+Theorem~\ref{thm:local} is \lname{role\_floor\_of\_mod\_five}.
+It implies the lower bound \lname{role\_floor}.
+For the infinite family, \lname{role\_family} combines the shape estimate
+\lname{shape\_explicit} with the gcd statement \lname{frozen}.
+In the formalization the middle polynomial is called \lname{mid4}.
+To compare its coordinates with \eqref{eq:four}, set \(\ell=3p+34q\).
+On the Pell equation,
+\[
+ S-R=2q(\ell+13)-(\ell-13),\qquad
+ S+R=2q(\ell-13)+(\ell+13).
+\]
+The formal coordinates are thus \(2A,2B\), and the product
+\((2A)(2B)(2R)(2S)\) is \(4M\).
+The formal proof checks the integral polynomial identities directly.
+
+\paragraph{Contribution statement.}
+The mathematical arguments, Lean formalization and exposition in this
+manuscript were developed primarily by AI systems under human direction.
+
+\begin{thebibliography}{9}
+\bibitem{KK}
+M.~A.~Khan and H.~Kwong,
+\href{https://www.fq.math.ca/Papers1/43-2/paper43-2-1.pdf}{\emph{Arithmetic progressions with square entries}},
+Fibonacci Quart. \textbf{43} (2005), 98--103.
+\bibitem{HKLW}
+T.~A.~Hulse, C.~I.~Kuan, D.~Lowry-Duda and A.~Walker,
+\href{https://doi.org/10.1007/s00209-024-03516-6}{\emph{Arithmetic progressions of squares and multiple Dirichlet series}},
+Math. Z. \textbf{307} (2024), Article 67.
+\bibitem{Chan}
+T.~H.~Chan,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{\emph{Arithmetic progressions among powerful numbers}},
+J. Integer Seq. \textbf{26} (2023), Article 23.1.1.
+\bibitem{FP}
+P.~E.~Frenkel and J.~Pelik\'an,
+\href{https://arxiv.org/abs/1608.07936}{\emph{On the greatest common divisor of the value of two polynomials}},
+Amer. Math. Monthly \textbf{124} (2017), 446--450.
+\bibitem{BDN}
+A.~Bodin, P.~D\`ebes and S.~Najib,
+\emph{Prime and coprime values of polynomials},
+\href{https://arxiv.org/abs/2002.02292}{arXiv:2002.02292} (2020).
+\end{thebibliography}
+\end{document}

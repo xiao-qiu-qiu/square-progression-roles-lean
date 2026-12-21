@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+-j1 -M6144 --tstack=65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+PASS PowerfulProgression 20.9s
+PASS RoleTripleDefs 17.9s
+PASS RoleTriplePell 18.6s
+PASS RolesForms 20.1s
+PASS RoleShape 23.5s
+PASS RoleTripleCongruence 18.8s
+PASS RoleTripleNorms 21.9s
+PASS RolesLower 19.8s
+PASS RoleTriplePairwise 20.2s
+PASS RoleTriplePrimitive 20.5s
+PASS RoleFloor 21.8s
+PASS RoleTripleOrbit 18.4s
+PASS RoleTripleFamily 19.6s
+PASS Audit 18.4s

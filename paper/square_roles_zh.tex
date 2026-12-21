@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{4em}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\lname}[1]{{\small\texttt{#1}}}
+\DeclareMathOperator{\Res}{Res}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\renewcommand{\proofname}{证明}
+\title{三条平方等差列共用一项时的公差指数 \(7/8\)}
+\author{研究手稿中文版 \quad Lean 4.36.0 形式化}
+\date{2026年12月21日}
+\begin{document}
+\maketitle
+\begin{abstract}
+设 \(N=x^2\) 分别是三条严格递增的本原三项正平方等差列的首项、中项和末项。
+若三个公差两两的最大公因数均为 \(24\)，则最大公差 \(T\) 恒满足 \(T>N^{7/8}\)。
+我们构造出无穷多个这样的标记平方 \(N\)，每个都对应七个互异的平方数，并满足 \(T\le 10\sqrt{5}\,N^{7/8}\)，
+从而确定最优指数。下界对公差之间的关系只用到两个模 \(5\) 的局部限制。
+构造从 Pell 方程上同一多项式的三种表示出发，
+利用六个整系数 B\'ezout 恒等式在一条子序列上保持所需的最大公因数。
+\end{abstract}
+
+\section{标记平方}
+设 \(x,y,z,r,s,a,b,D,M,F\) 为正整数，满足
+\begin{equation}\label{eq:rows}
+\begin{aligned}
+ (x^2,y^2,z^2)&=(N,N+D,N+2D),\\
+ (r^2,x^2,s^2)&=(N-M,N,N+M),\\
+ (a^2,b^2,x^2)&=(N-2F,N-F,N),
+\end{aligned}
+\qquad N=x^2,\quad T=\max\{D,M,F\}.
+\end{equation}
+一列的三项两两互素时，称该列为\emph{本原列}。
+若三列的并集恰有七个元素，称为\emph{真七点构型}。我们要求
+\begin{equation}\label{eq:gcd}
+ \gcd(D,M)=\gcd(D,F)=\gcd(M,F)=24.
+\end{equation}
+每条本原列的公差都被 \(24\) 整除。事实上，模 \(4\) 的平方剩余迫使
+同一列中的三个根同奇偶，本原性又使它们都是奇数，故平方模 \(8\) 均为 \(1\)。
+模 \(3\) 的非常数三项等差列必含非平方剩余。
+所以在本原条件下，式 \eqref{eq:gcd} 等价于 \(D/24,M/24,F/24\) 两两互素。
+
+\begin{theorem}\label{thm:main}
+对满足 \eqref{eq:gcd} 的任意三条本原列 \eqref{eq:rows}，均有 \(x^7<T^4\)。
+任给整数 \(H\ge0\)，都存在这样的三列，使得 \(x>H\)，七个平方数互异，且
+\[
+ \min\{D,M,F\}>24,\qquad T^4\le 250000\,x^7 .
+\]
+\end{theorem}
+
+现在要求对某个固定的 \(C>0\)，有无穷多个标记平方 \(N\) 能在上述真七点构型中
+满足 \(T\le C N^\theta\)。定理表明最小的实指数 \(\theta\) 为 \(7/8\)。
+若指数更小，就有 \(N^{7/8-\theta}<C\)。取指数 \(7/8\) 时，
+定理给出 \(C=250000^{1/4}=10\sqrt{5}\)。
+
+Khan 和 Kwong 讨论了单列的经典参数化及生成其他列的变换 \cite[定理~2 和引理~6]{KK}。
+Hulse、Kuan、Lowry-Duda 和 Walker 研究了指定区域内本原平方等差列的计数 \cite{HKLW}。
+Chan 在研究平方满数时给出一族首项为 \(N\)、公差为 \(N^{3/4}\) 量级的
+三项平方等差列 \cite[式~(1)]{Chan}。
+同时考虑三个位置时，平方数的间距给出限制。若 \(T\) 过小，就有三个互异的整数，
+每个都是平方或平方的两倍，却落在至多能容纳两个这样的数的区间里。
+构造方面，我们让每个公差在同一个 Pell 方程上都分解成一个一次因子和三个二次因子。
+
+\section{模五的两个限制}
+\begin{theorem}\label{thm:local}
+对满足 \eqref{eq:rows} 的正整数，只要下列条件成立，就有 \(x^7<T^4\)。
+\begin{equation}\label{eq:local}
+ \gcd(x,D)=\gcd(x,M)=\gcd(x,F)=1,\qquad
+ 5\nmid\gcd(D,M),\quad 5\nmid\gcd(M,F).
+\end{equation}
+\end{theorem}
+
+我们给每一列配一个接近 \(2x\) 的整数。下面的引理限制了这些整数能取多少个不同的值。
+\begin{lemma}\label{lem:height}
+设 \(h,H,u\) 是正整数，\(hH=u^2\) 且 \(\gcd(x,u)=1\)。
+若 \(H=2(x+h)\) 或 \(H+h=2x\)，则 \(H=kv^2\)，其中 \(v\) 为整数，
+\(k\in\{1,2\}\)。当 \(L>0\)、\(w\ge0\) 且 \(w^2<4L\) 时，
+区间 \([L,L+w]\) 内至多有两个不同的这种整数。
+\end{lemma}
+\begin{proof}
+令 \(k=\gcd(h,H)\)。由 \(k^2\mid u^2\) 得 \(k\mid u\)。
+又有 \(k\mid 2x\)，故 \(k\mid2\)。互素的两因子 \(h/k,H/k\) 之积是平方，
+从而每个因子都是平方。固定 \(k\)，若 \(kv^2\ge L\) 且 \(v\ge0\)，
+下一个值比它大 \(k(2v+1)\)。这个增量的平方大于 \(4k^2v^2\ge4L\)，
+故每个 \(k\) 至多贡献一个值。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:local} 的证明]
+对以 \(x^2\) 为首项和末项的两列，分别令
+\[
+ E=z-y,\quad C=2y-z,\qquad G=b-a,\quad C'=2b-a.
+\]
+这里 \(E,G\) 均为正数。由 \(z^2<2y^2\) 知 \(C>0\)，由 \(b>a\) 知 \(C'>0\)。
+展开 \eqref{eq:rows} 得 \(C^2=x^2+2E^2\)、\((C')^2=x^2+2G^2\)。
+所以 \(C,C'\) 均大于 \(x\) 且与 \(x\) 同奇偶。写成 \(C=x+2c,\ C'=x+2f\)，
+其中 \(c,f\) 为正整数。于是
+\begin{equation}\label{eq:outer}
+\begin{aligned}
+ E^2&=2c(x+c),& y&=C+E,& D&=E(2C+3E),\\
+ G^2&=2f(x+f),& b&=C'-G,& F&=G(2a+G).
+\end{aligned}
+\end{equation}
+由 \(2C+3E>2x\) 和 \(E^2>2cx\) 得 \(D^2>8cx^3\)。末列利用 \(x^2=a^2+2F\) 得
+\[
+ 2(2a+G)^2-x^2=a(7a+4G)>0,\qquad
+ F^2=2f(x+f)(2a+G)^2>fx^3.
+\]
+这个估计直接利用末列的正首根 \(a\)，对它的全部取值成立。
+
+对中列令 \(A_0=(s+r)/2,\ B_0=(s-r)/2\)，由 \(r^2+s^2=2x^2\) 知二者都是整数。
+此时 \(0<B_0<A_0\)，\(A_0^2+B_0^2=x^2\)，\(M=2A_0 B_0\)。
+令 \(d=x-A_0>0\)。由 \(2A_0^2>x^2\) 和 \(2A_0>x\) 得
+\[
+ B_0^2=d(x+A_0),\qquad M^2=4A_0^2d(x+A_0)>3dx^3.
+\]
+由 \(E\mid D,\ B_0\mid M,\ G\mid F\) 及 \eqref{eq:local}，
+可对下列三组 \((h,H)\) 应用引理 \ref{lem:height}。
+\[
+ (c,2(x+c)),\qquad (d,x+A_0),\qquad (f,2(x+f)).
+\]
+假设 \(T^4\le x^7\)。将三个下界分别平方并约去 \(x^6\)，得
+\(m^2<x,\ 9d^2<x\)，其中 \(m=\max(c,f)\)。
+三个高度 \(H\) 均落在 \([L,L+w]\) 内，其中 \(L=x+A_0=2x-d\)，
+\(w=2m+d\)。由 \(4md\le m^2+4d^2\) 得
+\[
+ w^2\le5(m^2+d^2)<\frac{50}{9}x<6x<4L .
+\]
+中列的高度严格小于另外两个高度。由引理可知后两者必须相等，
+于是 \(c=f\)，再由 \eqref{eq:outer} 得 \(E=G\)。
+
+模 \(5\) 的非常数三项平方等差列必用完 \(0,1,4\) 这三个平方剩余。
+三项之和模 \(5\) 为零，又等于中项的三倍，故中项为零。若 \(5\mid x\)，首列便迫使 \(5\mid D\)，与 \(\gcd(x,D)=1\)
+矛盾。于是中列迫使 \(5\mid M\)。由 \eqref{eq:local} 得
+\(5\nmid D\) 且 \(5\nmid F\)，故 \(5\mid y\) 且 \(5\mid b\)。
+此时 \(y-b=2E\)，推出 \(5\mid E\)，与 \(E\mid D\) 和 \(5\nmid D\) 矛盾。
+\end{proof}
+
+对每条本原列，若某个素数同时整除 \(x\) 和公差，就会整除该列全部三项。
+又因 \(5\nmid24\)，定理 \ref{thm:local} 给出了定理 \ref{thm:main} 的下界。
+
+\section{Pell 方程上的三种表示}
+取满足 \(p^2-2q^2=1\) 的整数 \(p>q\ge2\)。令
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ V&=17p+3q,& J&=pV,& x&=(2p^2-1)(V^2-200),\\
+ m_\pm&=20p\pm V,& n_\pm&=J\pm10,&
+ S&=2J-21,\qquad R=3p+8q .
+\end{aligned}
+\end{equation}
+在 \(2n_\pm^2-m_\pm^2\) 中，无论取哪个符号，交叉项都会抵消，余项恰为 \(x\)。
+另一次消去给出恒等式
+\begin{equation}\label{eq:match}
+ 2x-S^2-R^2=41(p^2-2q^2-1).
+\end{equation}
+由 Pell 方程知 \(p\) 为奇数，所以 \(S,R\) 均为奇数。
+取 \(A=(S-R)/2,\ B=(S+R)/2\)，就得到三种整数表示
+\begin{equation}\label{eq:norms}
+ x=2n_{+}^2-m_{+}^2=A^2+B^2=2n_{-}^2-m_{-}^2 .
+\end{equation}
+这里 \(B-A=R\) 和 \(m_{+},m_{-}\) 都是 \(p,q\) 的一次式。
+三个公差各含一个这样的小因子。
+
+为写出各项的根，令 \(C_\pm=m_\pm^2+2n_\pm^2,\ E_\pm=2m_\pm n_\pm\)，
+\(U=2AB,\ Z=B^2-A^2\)。于是
+\(x^2=C_\pm^2-2E_\pm^2=U^2+Z^2\)。取
+\begin{equation}\label{eq:roots}
+\begin{aligned}
+ (x,y,z)&=(x,|C_{+}+E_{+}|,|C_{+}+2E_{+}|),\\
+ (r,x,s)&=(|U-Z|,x,|U+Z|),\\
+ (a,b,x)&=(|C_{-}-2E_{-}|,|C_{-}-E_{-}|,x).
+\end{aligned}
+\end{equation}
+按此顺序平方，各列相邻两项之差依次为
+\(D=E_{+}(2C_{+}+3E_{+})\)、\(M=2UZ\) 和
+\(F=E_{-}(2C_{-}-3E_{-})\)。
+将三个公差分解如下，表中每行的公差等于 \(4ijkt\)。
+\begin{equation}\label{eq:factors}
+\begin{array}{c|cccc}
+ &i&j&k&t\\ \hline
+ D&m_{+}&n_{+}&m_{+}+n_{+}&m_{+}+2n_{+}\\
+ M&R&A&B&S\\
+ F&m_{-}&n_{-}&n_{-}-m_{-}&2n_{-}-m_{-}
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:size}
+当 \(q\ge1000\) 时，式 \eqref{eq:roots} 中各根均为正数，
+三列满足 \eqref{eq:rows}，并且
+\[
+ 720p^4\le x,\quad 24<\min\{D,M,F\},\quad
+ T\le 2220000p^7,\quad 2T<x^2,\quad T^4\le250000x^7 .
+\]
+\end{lemma}
+\begin{proof}
+由 \(p^2=2q^2+1\) 比较平方可得 \(2p\le3q\) 和 \(7q\le5p\)。因此
+\[
+ 19p\le V\le\frac{134}{7}p,\qquad
+ 19p^2\le J\le\frac{134}{7}p^2,\qquad
+ \frac{6}{7}p\le m_\pm\le\frac{196}{5}p .
+\]
+特别地，\(x=2n_{+}^2-m_{+}^2\ge722p^4-1600p^2\ge720p^4\)。
+又因 \(3p\le R\le61p/7\)，且 \(\max\{|A-J|,|B-J|\}\le(21+R)/2\)，
+表 \eqref{eq:factors} 的每一行均满足
+\[
+ \frac{6}{7}p\le i\le\frac{196}{5}p,\qquad
+ \max\{|j-J|,|k-J|,|t-2J|\}\le40p .
+\]
+例如首列最大的偏移是 \(m_{+}+20\)，至多为 \(40p\)。
+由于 \(p\ge1000\)，四个因子均至少为 \(2\)，同时 \(5j,5k\le96p^2\)
+且 \(5t\le192p^2\)。所以每个公差均至少为 \(64\)，又有
+\[
+ T\le\frac{4\cdot196\cdot96^2\cdot192}{5^4}\,p^7
+   <2220000p^7.
+\]
+由 \(2\cdot2220000<720^2p\) 和 \(2220000^4<250000\cdot720^7\)，
+得到 \(2T<x^2\) 和 \(T^4\le250000x^7\)。
+特别地，\(x^2-M\) 和 \(x^2-2F\) 都为正数，因此 \eqref{eq:roots} 中七个根均为正数。
+\end{proof}
+
+\section{六个整系数证书}\label{sec:cert}
+有理系数多项式的 B\'ezout 恒等式清除分母后，可以控制两个多项式取值的公因子。
+关于一元多项式取值的最大公因数的周期性，首一多项式对的情形见 Frenkel 和
+Pelik\'an \cite[命题~2]{FP}，B\'ezout 恒等式的用法见 Bodin、D\`ebes
+和 Najib \cite[命题~3.2]{BDN}。
+这里先消去一个 Pell 坐标，同时保留原取值的整除关系。
+
+取四个整系数多项式
+\begin{equation}\label{eq:four}
+ \begin{aligned}
+ G_0&=x,& G_1&=4m_{+}n_{+}(m_{+}+n_{+})(m_{+}+2n_{+}),\\
+ G_2&=4RS(S-R)(S+R),&
+ G_3&=4m_{-}n_{-}(n_{-}-m_{-})(2n_{-}-m_{-}).
+ \end{aligned}
+\end{equation}
+在 Pell 解上，它们的取值依次为 \(x,D,4M,F\)，因为
+\(2A=S-R,\ 2B=S+R\)。
+给定多项式 \(G(p,q)\)，先作乘积 \(G(p,q)G(p,-q)\)。
+这个乘积关于 \(q\) 为偶多项式，将其中的 \(q^2\) 换成 \((p^2-1)/2\)，
+所得一元多项式记为 \(\mathcal N(G)\)。令
+\[
+ P_0=4\mathcal N(G_0),\qquad P_i=\mathcal N(G_i)\quad(1\le i\le3).
+\]
+四个 \(P_i\) 都属于 \(\ZZ[p]\)。事实上，
+\begin{equation}\label{eq:pzero}
+ P_0=(2p^2-1)^2\big((587p^2-409)^2-20808p^2(p^2-1)\big).
+\end{equation}
+其余每个 \(G_i\) 都是四个 \(u+vq\) 的乘积再乘 \(4\)，其中
+\(u,v\in\ZZ[p]\)。因此 \(P_i\) 是以下四个对应表达式的乘积。
+\begin{equation}\label{eq:twicenorm}
+ 2\mathcal N(u+vq)=2u^2-(p^2-1)v^2.
+\end{equation}
+对每个整数 Pell 解都有 \(G_i(p,q)\mid P_i(p)\)。
+相应的商为 \(G_i(p,-q)\)，当 \(i=0\) 时还要乘 \(4\)。
+
+\(P_0,P_1,P_2,P_3\) 的次数依次为 \(8,14,14,14\)，
+首项系数模 \(47\) 依次为 \(6,43,10,35\)。
+下表用小模数检验互素性，末行是下文所定义整数的十进制位数。
+\begin{equation}\label{eq:table}
+\begin{array}{c|rrrrrr}
+ (i,j)&(0,1)&(0,2)&(0,3)&(1,2)&(1,3)&(2,3)\\ \hline
+ \Res(P_i,P_j)\bmod 47 &33&21&19&46&4&42\\
+ 1+\lfloor\log_{10} C_{ij}\rfloor &70&42&43&180&156&128
+\end{array}
+\end{equation}
+六个结式全都非零，故这四个多项式在 \(\QQ\) 上两两互素。
+对每对 \(i<j\)，在 \(\QQ[p]\) 上使用扩展欧几里得算法，
+得到 \(uP_i+vP_j=1\)，其中 \(\deg u<\deg P_j\)、\(\deg v<\deg P_i\)。
+令 \(C_{ij}\) 为 \(u,v\) 所有系数写成最简分数后的正分母的最小公倍数。
+两边同乘 \(C_{ij}\) 得
+\begin{equation}\label{eq:bezout}
+ U_{ij}P_i+V_{ij}P_j=C_{ij},\qquad U_{ij},V_{ij}\in\ZZ[p].
+\end{equation}
+置 \(W=\prod_{i<j} C_{ij}\)。
+从 \(x,D,M,F\) 中任取两数，它们的每个公因子都整除 \(W\)。
+这是因为该公因子整除相应的 \(G_i(p,q),G_j(p,q)\)，进而整除 \(P_i(p),P_j(p)\)，
+于是整除 \eqref{eq:bezout} 右端的 \(C_{ij}\)。涉及中差时用到 \(M\mid4M\)。
+这一论证控制整个最大公因数，包括其中 \(2\) 和 \(3\) 的幂次。
+
+\section{回到种子的同余类}
+取 \(p=3,\ q=2\)，得 \(V=57,\ J=171\)，
+\((m_{+},n_{+})=(117,181)\)、\((A,B)=(148,173)\)、
+\((m_{-},n_{-})=(3,161)\)，从而 \(x=51833\)。
+下表列出每列的三个根及其平方的公差。
+\begin{equation}\label{eq:seed}
+\begin{array}{c|rrr|r}
+ &\multicolumn{3}{c|}{\text{平方根}}&\text{公差}\\ \hline
+ (x,y,z)&51833&121565&163919&12091389336\\
+ (r,x,s)&43183&51833&59233&821888400\\
+ (a,b,x)&49919&50885&51833&97376664
+\end{array}
+\end{equation}
+按表 \eqref{eq:table} 中的下标次序，对 \((x,D,M,F)\) 两两使用欧几里得算法，
+得到六个最大公因数 \((1,1,1,24,24,24)\)。
+在这个种子处，\(q=2\)，且 \(\lfloor T^4/x^7\rfloor=21264755\)。
+我们保留它的六个最大公因数，等到回到种子的同余类且 \(q\ge1000\) 时再用引理 \ref{lem:size}。
+
+\begin{proof}[定理 \ref{thm:main} 存在性部分的证明]
+从 \((p_0,q_0)=(3,2)\) 开始，按下式递推
+\begin{equation}\label{eq:pell}
+ \binom{p_{n+1}}{q_{n+1}}=
+ \begin{pmatrix}3&4\\2&3\end{pmatrix}
+ \binom{p_n}{q_n}.
+\end{equation}
+递推保持 \(p_n^2-2q_n^2=1\)，归纳得 \(p_n>q_n\ge n+2\)。
+矩阵的行列式是 \(1\)，故在模 \(4W\) 的 \((4W)^2\) 个有序对上给出一个置换。
+于是存在 \(1\le k\le(4W)^2\)，使得对每个整数 \(h\ge0\) 都有
+\[
+ (p_{hk},q_{hk})\equiv(3,2)\pmod{4W}.
+\]
+在这些下标处，式 \eqref{eq:four} 的四个多项式模 \(4W\) 均与种子同余。
+第三个坐标满足 \(4M\equiv4\cdot821888400\pmod{4W}\)，
+将整除关系两边同时除以 \(4\)，得 \(M\equiv821888400\pmod W\)。
+因此 \((x,D,M,F)\) 的四个坐标模 \(W\) 均与种子同余。
+
+任选一对坐标，由第 \ref{sec:cert} 节知其最大公因数整除 \(W\)。
+对种子同样应用该论证，种子对应的最大公因数也整除 \(W\)。
+由模 \(W\) 同余，每一边的最大公因数都整除另一边的两个数，故两边的最大公因数相等。
+这样就保持了种子的全部六个最大公因数。
+
+取充分大的 \(h\)，使 \(q_{hk}\ge1000\) 且 \(q_{hk}>H\)。
+由引理 \ref{lem:size} 得 \(x>H\)、各项的正性和所需的上界。
+每个公差都是 \(24\) 的倍数，且与 \(x\) 互素。
+对公差为 \(g\) 的一列，三项都与 \(x^2\) 模 \(g\) 同余，故均与 \(g\) 互素。
+三项都是奇数。若某素数整除其中两项，它必为奇数，且整除 \(g\) 或 \(2g\)，矛盾。
+
+最后，六个外点相对 \(N\) 的偏移为 \(D,2D,-M,M,-2F,-F\)。
+若有重复，则 \(M\in\{D,2D,F,2F\}\)，从而 \(D\mid M\) 或 \(F\mid M\)。
+由于 \(D,F\) 均大于 \(24\)，这与 \eqref{eq:gcd} 矛盾。故七个平方数互异。
+\end{proof}
+
+\section{证书复算}
+以下 Python 代码用 SymPy 对多项式做精确运算。
+程序由 \eqref{eq:pzero} 和 \eqref{eq:twicenorm} 重建四个多项式，
+通过乘法逐项核验六个恒等式 \eqref{eq:bezout}，并按下标对输出表 \eqref{eq:table} 的两行数据。
+最后一行校验乘积 \(W\)。
+\begingroup
+\small
+\begin{verbatim}
+from itertools import combinations
+from math import prod
+from sympy import Poly, QQ, ZZ, ilcm, symbols
+
+p, q = symbols("p q")
+V = 17*p + 3*q
+mp, np = 20*p + V, p*V + 10
+mm, nm = 20*p - V, p*V - 10
+S, R = 2*p*V - 21, 3*p + 8*q
+
+def twice_norm(h):
+    u = h.subs(q, 0)
+    v = h.diff(q)
+    return 2*u**2 - (p**2 - 1)*v**2
+
+P = [(2*p**2-1)**2*((587*p**2-409)**2-20808*p**2*(p**2-1))]
+for row in [(mp, np, mp+np, mp+2*np), (R, S, S-R, S+R),
+            (mm, nm, nm-mm, 2*nm-mm)]:
+    P.append(prod(twice_norm(h) for h in row))
+P = [Poly(h, p, domain=QQ) for h in P]
+assert [h.degree() for h in P] == [8, 14, 14, 14]
+assert [h.LC() % 47 for h in P] == [6, 43, 10, 35]
+
+W = 1
+for i, j in combinations(range(4), 2):
+    u, v, g = P[i].gcdex(P[j])
+    assert g.is_one
+    C = ilcm(*(c.q for h in (u, v) for c in h.all_coeffs()))
+    A, B = [(C*h).set_domain(ZZ) for h in (u, v)]
+    assert (A*P[i] + B*P[j]).as_expr() == C
+    print(i, j, int(P[i].resultant(P[j])) % 47, len(str(C)))
+    W *= C
+assert len(str(W)) == 617 and W % 1000003 == 249874
+\end{verbatim}
+\endgroup
+
+\paragraph{Lean 声明}
+在 Lean 4.36.0 中，下界的入口为 \lname{SquareRoles.role\_floor}，
+其中定理 \ref{thm:local} 的入口为 \lname{SquareRoles.role\_floor\_of\_mod\_five}。
+无界族的入口 \lname{SquareRoles.role\_family} 结合了同一命名空间下的
+\lname{shape\_explicit} 和 \lname{frozen}。
+形式化中的中差多项式名为 \lname{mid4}。
+为与 \eqref{eq:four} 对照，令 \(\ell=3p+34q\)。在 Pell 方程上有
+\[
+ S-R=2q(\ell+13)-(\ell-13),\qquad
+ S+R=2q(\ell-13)+(\ell+13).
+\]
+因此形式化中的坐标为 \(2A,2B\)，乘积 \((2A)(2B)(2R)(2S)\) 等于 \(4M\)。形式化证明直接核验整系数多项式恒等式。
+
+\paragraph{贡献说明}
+本文的数学论证、Lean 形式化和论文写作主要由 AI 系统在人类指导下完成
+（primarily by AI systems under human direction）。
+
+\begin{thebibliography}{9}
+\bibitem{KK}
+M.~A.~Khan and H.~Kwong,
+\href{https://www.fq.math.ca/Papers1/43-2/paper43-2-1.pdf}{\emph{Arithmetic progressions with square entries}},
+Fibonacci Quart. \textbf{43} (2005), 98--103.
+\bibitem{HKLW}
+T.~A.~Hulse, C.~I.~Kuan, D.~Lowry-Duda and A.~Walker,
+\href{https://doi.org/10.1007/s00209-024-03516-6}{\emph{Arithmetic progressions of squares and multiple Dirichlet series}},
+Math. Z. \textbf{307} (2024), Article 67.
+\bibitem{Chan}
+T.~H.~Chan,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{\emph{Arithmetic progressions among powerful numbers}},
+J. Integer Seq. \textbf{26} (2023), Article 23.1.1.
+\bibitem{FP}
+P.~E.~Frenkel and J.~Pelik\'an,
+\href{https://arxiv.org/abs/1608.07936}{\emph{On the greatest common divisor of the value of two polynomials}},
+Amer. Math. Monthly \textbf{124} (2017), 446--450.
+\bibitem{BDN}
+A.~Bodin, P.~D\`ebes and S.~Najib,
+\emph{Prime and coprime values of polynomials},
+\href{https://arxiv.org/abs/2002.02292}{arXiv:2002.02292} (2020).
+\end{thebibliography}
+\end{document}

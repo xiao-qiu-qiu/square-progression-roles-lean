@@ -1,0 +1,385 @@
+SquareRoles.role_floor (x y z r s a b D M F : ℕ) (hx : 0 < x) (hr : 0 < r) (ha : 0 < a) (hD : 0 < D) (hM : 0 < M)
+  (hF : 0 < F) (hxy : x ^ 2 + D = y ^ 2) (hyz : y ^ 2 + D = z ^ 2) (hrx : r ^ 2 + M = x ^ 2) (hxs : x ^ 2 + M = s ^ 2)
+  (hab : a ^ 2 + F = b ^ 2) (hbx : b ^ 2 + F = x ^ 2) (cxy : (x ^ 2).Coprime (y ^ 2)) (_cyz : (y ^ 2).Coprime (z ^ 2))
+  (_cxz : (x ^ 2).Coprime (z ^ 2)) (_crx : (r ^ 2).Coprime (x ^ 2)) (cxs : (x ^ 2).Coprime (s ^ 2))
+  (_crs : (r ^ 2).Coprime (s ^ 2)) (_cab : (a ^ 2).Coprime (b ^ 2)) (cbx : (b ^ 2).Coprime (x ^ 2))
+  (_cax : (a ^ 2).Coprime (x ^ 2)) (hDM : D.gcd M = 24) (_hDF : D.gcd F = 24) (hMF : M.gcd F = 24) :
+  x ^ 7 < Max.max (Max.max D M) F ^ 4
+'SquareRoles.role_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareRoles.role_floor_of_mod_five {x y z r s a b D M F : ℕ} (hx : 0 < x) (hr : 0 < r) (ha : 0 < a) (hD : 0 < D)
+  (hM : 0 < M) (hF : 0 < F) (hxy : x ^ 2 + D = y ^ 2) (hyz : y ^ 2 + D = z ^ 2) (hrx : r ^ 2 + M = x ^ 2)
+  (hxs : x ^ 2 + M = s ^ 2) (hab : a ^ 2 + F = b ^ 2) (hbx : b ^ 2 + F = x ^ 2) (hcD : x.Coprime D) (hcM : x.Coprime M)
+  (hcF : x.Coprime F) (hDM : ¬5 ∣ D.gcd M) (hMF : ¬5 ∣ M.gcd F) : x ^ 7 < Max.max (Max.max D M) F ^ 4
+'SquareRoles.role_floor_of_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareRoles.role_family (N : ℕ) :
+  ∃ (x : ℕ) (y : ℕ) (z : ℕ) (r : ℕ) (s : ℕ) (u : ℕ) (v : ℕ) (D : ℕ) (M : ℕ) (F : ℕ),
+    N < x ∧
+      0 < r ∧
+        0 < u ∧
+          24 < D ∧
+            24 < M ∧
+              24 < F ∧
+                x ^ 2 + D = y ^ 2 ∧
+                  y ^ 2 + D = z ^ 2 ∧
+                    r ^ 2 + M = x ^ 2 ∧
+                      x ^ 2 + M = s ^ 2 ∧
+                        u ^ 2 + F = v ^ 2 ∧
+                          v ^ 2 + F = x ^ 2 ∧
+                            [x ^ 2, y ^ 2, z ^ 2, r ^ 2, s ^ 2, u ^ 2, v ^ 2].Nodup ∧
+                              (x ^ 2).Coprime (y ^ 2) ∧
+                                (y ^ 2).Coprime (z ^ 2) ∧
+                                  (x ^ 2).Coprime (z ^ 2) ∧
+                                    (r ^ 2).Coprime (x ^ 2) ∧
+                                      (x ^ 2).Coprime (s ^ 2) ∧
+                                        (r ^ 2).Coprime (s ^ 2) ∧
+                                          (u ^ 2).Coprime (v ^ 2) ∧
+                                            (v ^ 2).Coprime (x ^ 2) ∧
+                                              (u ^ 2).Coprime (x ^ 2) ∧
+                                                D.gcd M = 24 ∧
+                                                  D.gcd F = 24 ∧
+                                                    M.gcd F = 24 ∧ Max.max (Max.max D M) F ^ 4 ≤ 250000 * x ^ 7
+'SquareRoles.role_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_2 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_3 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_1 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.pell_unbounded [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_4 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_powerful [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression _private.PowerfulProgression.0.PowerfulProgression.primitive [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.middle_powerful [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_4 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_5 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_7 [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_6 [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_2 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_3 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.square_endpoints._proof_1_1 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.pell_step [propext]
+Declaration PowerfulProgression PowerfulProgression.sharp_family [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_6 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.Powerful [propext, Classical.choice, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.pell_unbounded._proof_1_2 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.PrimitiveAP []
+Declaration PowerfulProgression PowerfulProgression.pell_unbounded._proof_1_1 [propext, Quot.sound]
+Declaration PowerfulProgression PowerfulProgression.sharp_family._proof_1_5 [propext, Quot.sound]
+Audited PowerfulProgression (24 declarations)
+Declaration RolesForms ProgressionGap.Roles.Central [propext]
+Declaration RolesForms ProgressionGap.Roles.extract_start [propext, Classical.choice, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_middle [propext, Classical.choice, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_start._proof_1_1 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.coordinates._proof_1_3 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.coordinates._proof_1_2 [propext, Quot.sound]
+Declaration RolesForms _private.RolesForms.0.ProgressionGap.Roles.parity [propext]
+Declaration RolesForms ProgressionGap.Roles.Rising [propext]
+Declaration RolesForms ProgressionGap.Roles.AllThree [propext]
+Declaration RolesForms ProgressionGap.Roles.coordinates [propext, Classical.choice, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.row_of_primitive [propext]
+Declaration RolesForms ProgressionGap.Roles.Row [propext]
+Declaration RolesForms ProgressionGap.Roles.coordinates._proof_1_1 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_start._proof_1_2 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_start._proof_1_3 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_start._proof_1_4 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_middle._proof_1_1 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.coordinates._proof_1_4 [propext, Quot.sound]
+Declaration RolesForms ProgressionGap.Roles.extract_middle._proof_1_2 [propext, Quot.sound]
+Audited RolesForms (19 declarations)
+Declaration RolesLower ProgressionGap.Roles.exclude_units._proof_1_2 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.exclude_units._proof_1_3 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.inner_floor [propext, Classical.choice, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.outer_floor._proof_1_2 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.outer_floor._proof_1_3 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.inner_floor._proof_1_1 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower._proof_1_1 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.outer_floor [propext, Classical.choice, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower._proof_1_2 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower._proof_1_3 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower._proof_1_5 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower [propext, Classical.choice, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.outer_floor._proof_1_1 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.inner_floor._proof_1_2 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.inner_floor._proof_1_3 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.common_lower._proof_1_4 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.exclude_units._proof_1_1 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.inner_floor._proof_1_4 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.outer_floor._proof_1_4 [propext, Quot.sound]
+Declaration RolesLower ProgressionGap.Roles.exclude_units [propext, Classical.choice, Quot.sound]
+Audited RolesLower (20 declarations)
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.square_mod_five [propext]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.last_data._proof_1_2 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.last_data._proof_1_3 [propext, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_4 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.row_mod_five._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.middle_data [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_9 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.small_defect [propext]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.first_data [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.middle_data._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.narrow_window [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.outer_centres [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.Height [propext]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.equal_outer_heights._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.equal_outer_heights [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.middle_data._proof_1_2 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.middle_data._proof_1_3 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.one_per_multiplier [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_7 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.height_form [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_6 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.one_per_multiplier._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_8 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.last_data._proof_1_1 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.last_data [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_2 [propext, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_3 [propext, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.middle_data._proof_1_4 [propext, Quot.sound]
+Declaration RoleFloor _private.RoleFloor.0.SquareRoles.row_mod_five [propext, Classical.choice, Quot.sound]
+Declaration RoleFloor SquareRoles.role_floor_of_mod_five._proof_1_5 [propext, Quot.sound]
+Audited RoleFloor (33 declarations)
+Declaration RoleTripleDefs SquareRoles.e []
+Declaration RoleTripleDefs SquareRoles.fall []
+Declaration RoleTripleDefs SquareRoles.v []
+Declaration RoleTripleDefs SquareRoles.c []
+Declaration RoleTripleDefs SquareRoles.mid4 []
+Declaration RoleTripleDefs SquareRoles.l []
+Declaration RoleTripleDefs SquareRoles.b []
+Declaration RoleTripleDefs SquareRoles.anchor [propext]
+Declaration RoleTripleDefs SquareRoles.rise []
+Declaration RoleTripleDefs SquareRoles.a []
+Declaration RoleTripleDefs SquareRoles.d []
+Declaration RoleTripleDefs SquareRoles.f []
+Audited RoleTripleDefs (12 declarations)
+Declaration RoleTripleNorms SquareRoles.rise.eq_1 []
+Declaration RoleTripleNorms SquareRoles.anchorNorm [propext]
+Declaration RoleTripleNorms SquareRoles.mid4Norm [propext]
+Declaration RoleTripleNorms SquareRoles.d.eq_1 []
+Declaration RoleTripleNorms SquareRoles.b.eq_1 []
+Declaration RoleTripleNorms SquareRoles.l.eq_1 []
+Declaration RoleTripleNorms SquareRoles.v.eq_1 []
+Declaration RoleTripleNorms SquareRoles.mid4.eq_1 []
+Declaration RoleTripleNorms SquareRoles.c.eq_1 []
+Declaration RoleTripleNorms SquareRoles.mid4_dvd_norm [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleNorms SquareRoles.fallNorm [propext]
+Declaration RoleTripleNorms SquareRoles.anchor_dvd_norm [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleNorms SquareRoles.f.eq_1 []
+Declaration RoleTripleNorms SquareRoles.rise_dvd_norm [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleNorms SquareRoles.a.eq_1 []
+Declaration RoleTripleNorms SquareRoles.anchor.eq_1 [propext]
+Declaration RoleTripleNorms SquareRoles.fall_dvd_norm [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleNorms SquareRoles.fall.eq_1 []
+Declaration RoleTripleNorms SquareRoles.e.eq_1 []
+Declaration RoleTripleNorms SquareRoles.riseNorm [propext]
+Audited RoleTripleNorms (20 declarations)
+Declaration RoleTriplePrimitive SquareRoles.anchor_rise_bound [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePrimitive SquareRoles.anchor_mid4_bound [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePrimitive SquareRoles.anchor_fall_bound [propext, Classical.choice, Quot.sound]
+Audited RoleTriplePrimitive (3 declarations)
+Declaration RoleTriplePairwise SquareRoles.mid4_fall_bound [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePairwise SquareRoles.rise_mid4_bound [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePairwise SquareRoles.rise_fall_bound [propext, Classical.choice, Quot.sound]
+Audited RoleTriplePairwise (3 declarations)
+Declaration RoleTripleCongruence _private.RoleTripleCongruence.0.SquareRoles.transfer [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration RoleTripleCongruence SquareRoles.seed_residues [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleCongruence SquareRoles.exact_gcd [propext, Classical.choice, Quot.sound]
+Audited RoleTripleCongruence (3 declarations)
+Declaration RoleTriplePell SquareRoles.Orbit.large [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term._sunfold []
+Declaration RoleTriplePell SquareRoles.Orbit.residue [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.retreat [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.period._proof_1_2 [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.large._proof_1_1 [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term.eq_2 []
+Declaration RoleTriplePell SquareRoles.Orbit.reset [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.period [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.norm [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term._unsafe_rec []
+Declaration RoleTriplePell SquareRoles.Orbit.step [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term.match_1 []
+Declaration RoleTriplePell SquareRoles.Orbit.period._proof_1_1 [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.large._proof_1_2 [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.growth._proof_1_3 [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.growth [propext, Classical.choice, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.residue.eq_1 [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term.eq_1 []
+Declaration RoleTriplePell SquareRoles.Orbit.term._f []
+Declaration RoleTriplePell SquareRoles.Orbit.returns [propext, Quot.sound]
+Declaration RoleTriplePell SquareRoles.Orbit.term []
+Declaration RoleTriplePell SquareRoles.Orbit.shift [propext, Quot.sound]
+Audited RoleTriplePell (23 declarations)
+Declaration RoleTripleOrbit SquareRoles.frozen [propext, Classical.choice, Quot.sound]
+Audited RoleTripleOrbit (1 declarations)
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_8 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.last_norm [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_10 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_12 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_3 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_2 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_18 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_4 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds._proof_1_1 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_5 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gaussian_coordinates [propext, Classical.choice, Quot.sound]
+Declaration RoleShape SquareRoles.d.eq_1 []
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_1 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds._proof_1_5 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_5 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_4 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_3 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.first_norm [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_2 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.middle_squares [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_11 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_7 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_17 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gaussian_coordinates._proof_1_5 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.real_squares [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_9 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.c.eq_1 []
+Declaration RoleShape SquareRoles.mid4.eq_1 []
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_6 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.pell_window [propext, Classical.choice, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_6 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_1 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds._proof_1_4 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gaussian_coordinates._proof_1_6 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_15 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_2 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_3 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_5 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gaussian_coordinates._proof_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds._proof_1_2 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds._proof_1_3 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_8 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_1 [propext, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_13 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape SquareRoles.shape_explicit._proof_1_4 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_10 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_16 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_12 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.scale_bounds [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.pell_window._proof_1_2 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_9 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.gap_bounds._proof_1_7 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_11 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_14 [propext, Classical.choice, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.pell_window._proof_1_1 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_6 [propext, Quot.sound]
+Declaration RoleShape _private.RoleShape.0.SquareRoles.estimates._proof_1_19 [propext, Classical.choice, Quot.sound]
+Audited RoleShape (61 declarations)
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_26 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_13 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_21 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._simp_1_3 [propext]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._simp_1_5 [propext]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_15 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_8 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._simp_1_1 [propext]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_7 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_17 [propext, Quot.sound]
+Declaration RoleTripleFamily SquareRoles.role_family._proof_1_2 [propext, Quot.sound]
+Declaration RoleTripleFamily SquareRoles.role_family._proof_1_1 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.primitive._proof_1_1 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_10 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_12 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_16 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.separated [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_20 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_22 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_24 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._simp_1_2 [propext]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._simp_1_4 [propext]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.even_gap [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_25 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_23 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_18 [propext, Quot.sound]
+Declaration RoleTripleFamily SquareRoles.role_family [propext, Classical.choice, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.primitive [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_11 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_9 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_6 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_19 [propext, Quot.sound]
+Declaration RoleTripleFamily _private.RoleTripleFamily.0.SquareRoles.distinct._proof_1_14 [propext, Quot.sound]
+Audited RoleTripleFamily (34 declarations)
+13 modules, 256 declarations, 227 theorems
+Axiom union [Quot.sound, Classical.choice, propext]
+Native type SquareRoles.role_floor (18 constants) [Nat,
+ LT.lt,
+ instLTNat,
+ OfNat.ofNat,
+ instOfNatNat,
+ Eq,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Nat.Coprime,
+ Nat.gcd,
+ Max.max,
+ Nat.instMax]
+Native type SquareRoles.role_floor_of_mod_five (21 constants) [Nat,
+ LT.lt,
+ instLTNat,
+ OfNat.ofNat,
+ instOfNatNat,
+ Eq,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ Nat.Coprime,
+ Not,
+ Dvd.dvd,
+ Nat.instDvd,
+ Nat.gcd,
+ Max.max,
+ Nat.instMax]
+Native type SquareRoles.role_family (28 constants) [Nat,
+ Exists,
+ And,
+ LT.lt,
+ instLTNat,
+ OfNat.ofNat,
+ instOfNatNat,
+ Eq,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ List.Nodup,
+ List.cons,
+ List.nil,
+ Nat.Coprime,
+ Nat.gcd,
+ LE.le,
+ instLENat,
+ Max.max,
+ Nat.instMax,
+ HMul.hMul,
+ instHMul,
+ instMulNat]

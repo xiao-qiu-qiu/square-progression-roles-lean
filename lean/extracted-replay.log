@@ -1,0 +1,8 @@
+SHA-256 cb99f0ea5e2a63e97c8de92b01993b467b834c0bc9059b47d2f39b1792360917
+53950977 bytes, 4141 theorem entries
+Targets SquareRoles.role_floor, SquareRoles.role_floor_of_mod_five, SquareRoles.role_family
+Proof dependencies SquareRoles.shape_explicit, SquareRoles.frozen, SquareRoles.rise_mid4_bound, SquareRoles.mid4_fall_bound, SquareRoles.rise_fall_bound, SquareRoles.Orbit.large
+Axioms Classical.choice, Quot.sound, propext
+Empty working directory, LEAN_PATH unset, leanchecker --from-export
+Lean default kernel accepts the solution
+leanchecker exit 0
